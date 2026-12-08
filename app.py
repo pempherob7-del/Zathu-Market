@@ -1,4 +1,4 @@
-﻿
+
 # -*- coding: utf-8 -*-
 """
 Zathu Market - Flask application
@@ -39,7 +39,7 @@ app.secret_key = os.environ.get(
 
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config["SESSION_COOKIE_SECURE"] = False
+app.config["SESSION_COOKIE_SECURE"] = bool(os.environ.get("RENDER"))
 
 SERVICE_FEE_RATE = 0.03
 DELIVERY_FEE = 5000
@@ -1608,9 +1608,12 @@ def admin_dashboard():
 # START APPLICATION
 # ---------------------------------------------------------
 
-if __name__ == "__main__":
-    initialise_database()
+# Gunicorn imports this module instead of running it as __main__.
+# Initialise/migrate the database during import so Render also gets
+# the required tables and columns before handling requests.
+initialise_database()
 
+if __name__ == "__main__":
     print("")
     print("======================================")
     print("       ZATHU MARKET IS STARTING")
