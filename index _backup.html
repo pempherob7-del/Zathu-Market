@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zathu Market | Malawi Agriculture Marketplace</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f7f4;
+            color: #243328;
+        }
+
+        header {
+            background: #176b3a;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* FARMING BANNER */
+        .hero {
+            min-height: 300px;
+            padding: 35px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            border-radius: 12px;
+            overflow: hidden;
+            color: white;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0, 55, 30, 0.92),
+                    rgba(0, 55, 30, 0.25)
+                ),
+                url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80");
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 28px;
+        }
+
+        .hero-content {
+            max-width: 520px;
+        }
+
+        .hero h2 {
+            font-size: 38px;
+            margin: 0 0 12px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            color: #176b3a;
+        }
+
+        /* PRODUCT CARDS */
+        .product {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .product h3 {
+            color: #176b3a;
+        }
+
+        button {
+            background: #176b3a;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            margin: 5px 5px 5px 0;
+        }
+
+        button:hover {
+            background: #0e4d28;
+        }
+
+        /* ORDER FORM */
+        #order {
+            display: none;
+            background: white;
+            padding: 20px;
+            margin-top: 25px;
+            border: 2px solid #176b3a;
+            border-radius: 10px;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0;
+        }
+
+        input[type="text"],
+        input[type="tel"] {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 450px;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .notice {
+            background: #e8f3e9;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        #confirmation {
+            color: #176b3a;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #176b3a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 12px;
+            }
+
+            .hero {
+                min-height: 250px;
+                padding: 22px;
+            }
+
+            .hero h2 {
+                font-size: 29px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Zathu Market</h1>
+    <p>Connecting Malawi's farmers and buyers</p>
+</header>
+
+<main>
+
+    <!-- FARMING BANNER -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Quality Seeds for a Better Tomorrow</h2>
+            <p>
+                Discover seeds and agricultural supplies
+                from farmers and agro-dealers across Malawi.
+            </p>
+        </div>
+    </section>
+
+    <h2 class="section-title">Available Products</h2>
+    <p>These are demonstration listings and prices, not verified offers.</p>
+
+    <!-- PRODUCT 1 -->
+    <div class="product">
+        <h3>Maize Seed</h3>
+        <p>Seller: Example Agro-Dealer</p>
+        <p>Location: Lilongwe</p>
+        <p>Price: MWK 45,000</p>
+        <button onclick="buyProduct('Maize Seed', 45000)">
+            Buy Now
+        </button>
+    </div>
+
+    <!-- PRODUCT 2 -->
+    <div class="product">
+        <h3>Groundnuts Seed</h3>
+        <p>Seller: Example Farmer</p>
+        <p>Location: Kasungu</p>
+        <p>Price: MWK 50,000</p>
+        <button onclick="buyProduct('Groundnuts Seed', 50000)">
+            Buy Now
+        </button>
+    </div>
+
+    <!-- PRODUCT 3 -->
+    <div class="product">
+        <h3>Fertilizer</h3>
+        <p>Seller: Example Agro-Dealer</p>
+        <p>Location: Mzuzu</p>
+        <p>Price: MWK 80,000</p>
+        <button onclick="buyProduct('Fertilizer', 80000)">
+            Buy Now
+        </button>
+    </div>
+
+    <!-- ORDER FORM -->
+    <div id="order">
+        <h2>Your Order</h2>
+
+        <p id="productName"></p>
+        <p id="productPrice"></p>
+
+        <h3>Choose how to receive your product</h3>
+
+        <label>
+            <input type="radio" name="delivery"
+                   value="0" checked onchange="calculateTotal()">
+            Self-collection — no delivery fee
+        </label>
+
+        <label>
+            <input type="radio" name="delivery"
+                   value="5000" onchange="calculateTotal()">
+            Delivery — example fee MWK 5,000
+        </label>
+
+        <p id="serviceFee"></p>
+        <p id="deliveryFee"></p>
+        <h3 id="total"></h3>
+
+        <h3>Buyer Details</h3>
+
+        <label>
+            Buyer name:
+            <input type="text" id="buyerName"
+                   placeholder="Enter your name">
+        </label>
+
+        <label>
+            Phone number:
+            <input type="tel" id="buyerPhone"
+                   placeholder="Enter your phone number">
+        </label>
+
+        <label>
+            Delivery address (if needed):
+            <input type="text" id="buyerAddress"
+                   placeholder="Enter delivery location">
+        </label>
+
+        <p class="notice">
+            Demonstration only. This page does not collect payment
+            or send orders to sellers.
+        </p>
+
+        <button onclick="placeOrder()">Place Order</button>
+        <button onclick="closeOrder()">Cancel</button>
+
+        <p id="confirmation"></p>
+    </div>
+
+</main>
+
+<footer>
+    <p>Zathu Market — Supporting Malawi's Agriculture</p>
+    <p>Connecting farmers, agro-dealers and buyers.</p>
+</footer>
+
+<script>
+    let selectedProduct = "";
+    let selectedPrice = 0;
+
+    function buyProduct(name, price) {
+        selectedProduct = name;
+        selectedPrice = price;
+
+        document.getElementById("order").style.display = "block";
+
+        document.getElementById("productName").textContent =
+            "Product: " + name;
+
+        document.getElementById("productPrice").textContent =
+            "Product price: MWK " + price.toLocaleString();
+
+        document.getElementById("confirmation").textContent = "";
+
+        calculateTotal();
+
+        document.getElementById("order").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    function calculateTotal() {
+        if (selectedPrice <= 0) {
+            return;
+        }
+
+        let selectedDelivery =
+            document.querySelector('input[name="delivery"]:checked');
+
+        let delivery = Number(selectedDelivery.value);
+        let fee = Math.round(selectedPrice * 0.03);
+        let total = selectedPrice + fee + delivery;
+
+        document.getElementById("serviceFee").textContent =
+            "Buyer service fee (3%): MWK " + fee.toLocaleString();
+
+        document.getElementById("deliveryFee").textContent =
+            "Delivery fee: MWK " + delivery.toLocaleString();
+
+        document.getElementById("total").textContent =
+            "Total: MWK " + total.toLocaleString();
+    }
+
+    function placeOrder() {
+        if (selectedPrice <= 0) {
+            alert("Please select a product first.");
+            return;
+        }
+
+        let name =
+            document.getElementById("buyerName").value.trim();
+
+        let phone =
+            document.getElementById("buyerPhone").value.trim();
+
+        let address =
+            document.getElementById("buyerAddress").value.trim();
+
+        if (name === "" || phone === "") {
+            alert("Please enter your name and phone number.");
+            return;
+        }
+
+        let delivery = Number(
+            document.querySelector(
+                'input[name="delivery"]:checked'
+            ).value
+        );
+
+        if (delivery > 0 && address === "") {
+            alert("Please enter your delivery address.");
+            return;
+        }
+
+        document.getElementById("confirmation").textContent =
+            "Demonstration order prepared for " + name +
+            ". Product: " + selectedProduct +
+            ". Please contact the seller to arrange payment and collection.";
+
+        alert("Your demonstration order is ready!");
+    }
+
+    function closeOrder() {
+        document.getElementById("order").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
+
